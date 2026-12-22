@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "araven-proxy"
+version = "0.1.0"
+description = "Local HTTP(S) proxy. Watch phone and app traffic in any browser."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Induva Labs PVT LTD" }]
+dependencies = [
+  "mitmproxy",
+  "fastapi",
+  "uvicorn[standard]",
+  "qrcode",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "httpx"]
+
+[project.scripts]
+araven-proxy = "araven_proxy.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["araven_proxy*"]
+
+[tool.setuptools.package-data]
+araven_proxy = ["web/*", "env.example"]

@@ -1,0 +1,76 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Runtime state and CA material. .state/ holds the CA private key.
+.state/
+**/.state/
+araven-proxy-ca.cer
+*.pem
+*.p12
+*.pfx
+*.key
+mitmproxy-ca.pem
+mitmproxy-ca.p12
+mitmproxy-ca-cert.pem
+mitmproxy-ca-cert.cer
+mitmproxy-ca-cert.p12
+
+# Python environments and packaging
+.venv/
+.venv-pack/
+venv/
+**/.venv/
+dist/
+build/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.araven-requirements.sha256
+.requirements.sha256
+sessions/
+
+# Sample backend generated files
+examples/sample-backend/.venv/
+examples/sample-backend/__pycache__/
+examples/sample-backend/.backend.pid
+examples/sample-backend/.backend.log
+examples/sample-backend/*.log
+examples/sample-backend/*.pid
+
+# Sample Android generated files, local SDK path, and IDE state
+examples/sample-android/.gradle/
+examples/sample-android/.kotlin/
+examples/sample-android/build/
+examples/sample-android/app/build/
+examples/sample-android/**/build/
+examples/sample-android/local.properties
+examples/sample-android/.idea/
+examples/sample-android/*.iml
+examples/sample-android/**/*.iml
+examples/sample-android/captures/
+examples/sample-android/.cxx/
+examples/sample-android/.externalNativeBuild/
+examples/sample-android/**/*.apk
+examples/sample-android/**/*.aab
+examples/sample-android/**/*.ap_
+examples/sample-android/**/*.dex
+examples/sample-android/*.jks
+examples/sample-android/*.keystore
+examples/sample-android/keystore.properties
+examples/sample-android/google-services.json
+
+# IDE and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Logs and pid files
+*.log
+*.pid

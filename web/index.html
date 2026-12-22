@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Araven Proxy</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=20261221p">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">ARAVEN</p>
+      <h1>Araven Proxy</h1>
+    </div>
+    <div class="connection">
+      <span id="connectionDot" class="dot"></span>
+      <span id="connectionText">Connecting…</span>
+      <span id="editionLabel" class="count">Community · Apache-2.0</span>
+      <a href="/setup">Phone setup</a>
+      <a href="/logout">Sign out</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="capture-panel">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search URL, method, status, headers or body…" aria-label="Search flows">
+        <input id="hostFilter" type="search" placeholder="Host" aria-label="Filter by host">
+        <button id="pause">Pause</button>
+        <button id="clear" class="danger">Clear</button>
+        <span id="proTools" hidden>
+          <button id="exportHar" type="button">Export HAR</button>
+          <button id="saveSession" type="button">Save session</button>
+          <label class="count">Open session <input id="sessionFile" type="file" accept="application/json"></label>
+        </span>
+        <span id="count" class="count">0 requests</span>
+      </div>
+      <div class="chips" aria-label="Quick filters">
+        <button class="chip active" data-filter="">All</button>
+        <button class="chip" data-filter="/api/">API</button>
+        <button class="chip" data-filter=".m3u8">Manifest</button>
+        <button class="chip" data-filter="https">HTTPS</button>
+        <button class="chip" data-filter="http">HTTP</button>
+        <button class="chip" data-filter="2xx">2xx</button>
+        <button class="chip" data-filter="4xx">4xx</button>
+        <button class="chip" data-filter="5xx">5xx</button>
+        <span id="savedFilters"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Method</th>
+              <th>Status</th>
+              <th>Type</th>
+              <th>Host / path</th>
+              <th>Size</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody id="flows"></tbody>
+        </table>
+        <div id="empty" class="empty">
+          <strong>No requests captured yet</strong>
+          <span>Connect a phone to the proxy, or open Phone setup.</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="detail-panel">
+      <div id="detailEmpty" class="detail-empty">Select a request to inspect it.</div>
+      <div id="detail" hidden>
+        <div class="detail-heading">
+          <span id="detailMethod" class="method"></span>
+          <span id="detailStatus" class="status"></span>
+        </div>
+        <h2 id="detailUrl"></h2>
+        <div class="detail-grid">
+          <div><span>Type</span><strong id="detailKind"></strong></div>
+          <div><span>Duration</span><strong id="detailDuration"></strong></div>
+          <div><span>Response</span><strong id="detailSize"></strong></div>
+        </div>
+        <p class="detail-actions">
+          <button id="copyCurl" type="button">Copy as cURL</button>
+        </p>
+        <p id="proDetailTools" hidden>
+          <button id="replayRequest" type="button">Replay request</button>
+          <button id="saveFilter" type="button">Save current filter</button>
+        </p>
+        <div class="section-heading">
+          <h3>Request headers</h3>
+          <div class="section-actions">
+            <div class="view-toggle" aria-label="Request headers display">
+              <button class="body-view active" type="button" data-target="requestHeaders" data-mode="json">JSON</button>
+              <button class="body-view" type="button" data-target="requestHeaders" data-mode="raw">RAW</button>
+            </div>
+            <button class="copy-btn" type="button" data-copy="requestHeaders" aria-label="Copy request headers">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+              Copy
+            </button>
+          </div>
+        </div>
+        <pre id="requestHeaders"></pre>
+        <div class="section-heading">
+          <h3>Request body</h3>
+          <div class="section-actions">
+            <div class="view-toggle" aria-label="Request body display">
+              <button class="body-view active" type="button" data-target="requestBody" data-mode="json">JSON</button>
+              <button class="body-view" type="button" data-target="requestBody" data-mode="raw">RAW</button>
+            </div>
+            <button class="copy-btn" type="button" data-copy="requestBody" aria-label="Copy request body">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+              Copy
+            </button>
+          </div>
+        </div>
+        <pre id="requestBody"></pre>
+        <div class="section-heading">
+          <h3>Response headers</h3>
+          <div class="section-actions">
+            <div class="view-toggle" aria-label="Response headers display">
+              <button class="body-view active" type="button" data-target="responseHeaders" data-mode="json">JSON</button>
+              <button class="body-view" type="button" data-target="responseHeaders" data-mode="raw">RAW</button>
+            </div>
+            <button class="copy-btn" type="button" data-copy="responseHeaders" aria-label="Copy response headers">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+              Copy
+            </button>
+          </div>
+        </div>
+        <pre id="responseHeaders"></pre>
+        <div class="section-heading">
+          <h3>Response body</h3>
+          <div class="section-actions">
+            <div class="view-toggle" aria-label="Response body display">
+              <button class="body-view active" type="button" data-target="responseBody" data-mode="json">JSON</button>
+              <button class="body-view" type="button" data-target="responseBody" data-mode="raw">RAW</button>
+            </div>
+            <button class="copy-btn" type="button" data-copy="responseBody" aria-label="Copy response body">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+              Copy
+            </button>
+          </div>
+        </div>
+        <pre id="responseBody"></pre>
+        <h3 id="errorTitle">Error</h3>
+        <pre id="error"></pre>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" hidden>Copied to clipboard</div>
+  <div id="copyFallback" class="copy-fallback" hidden>
+    <p>Clipboard access was blocked. Copy the text below.</p>
+    <textarea id="copyFallbackText" readonly></textarea>
+    <button id="copyFallbackClose" type="button">Close</button>
+  </div>
+
+  <script src="/assets/app.js?v=20261221p"></script>
+</body>
+</html>

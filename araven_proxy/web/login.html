@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign in — Araven Proxy</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=20261221e">
+</head>
+<body class="login-page">
+  <div class="login-shell">
+    <section class="login-brand">
+      <img class="brand-logo" src="/assets/logo.svg" alt="Araven logo" width="72" height="72">
+      <p class="eyebrow">ARAVEN</p>
+      <h1>Araven Proxy</h1>
+      <p class="login-lead">See what your app sends. Local HTTP(S) inspector.</p>
+      <p class="count">Apache-2.0 open source · Induva Labs PVT LTD</p>
+    </section>
+    <main class="setup-card login-card">
+      <p class="eyebrow">SIGN IN</p>
+      <h2>Welcome back</h2>
+      <p>Use the UI login from <code>.env</code> or the username and password printed at start.</p>
+      <p id="login-error" class="warning" hidden>Incorrect username or password.</p>
+      <form id="login-form" method="post" action="/login" class="login-form">
+        <input type="hidden" name="next" id="next" value="/">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <label class="secrets-toggle">
+          <input id="showSecrets" name="showSecrets" type="checkbox" value="1">
+          <span>Show secrets</span>
+        </label>
+        <p class="count">Off by default. Turn this on only if you want tokens and passwords visible after sign-in.</p>
+        <button type="submit" class="button">Sign in</button>
+      </form>
+    </main>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const next = params.get("next");
+    if (next && next.startsWith("/") && !next.startsWith("//")) {
+      document.getElementById("next").value = next;
+    }
+    if (params.get("error") === "1") {
+      document.getElementById("login-error").hidden = false;
+    }
+  </script>
+</body>
+</html>

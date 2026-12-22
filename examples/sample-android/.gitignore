@@ -1,0 +1,37 @@
+# Gradle and Kotlin build caches
+.gradle/
+.kotlin/
+build/
+**/build/
+
+# Local SDK path. Machine-specific and must not be committed.
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Native / NDK
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Built artifacts
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Signing keys and vendor secrets
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+*.pem
+*.p12
+
+# OS
+.DS_Store

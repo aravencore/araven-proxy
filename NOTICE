@@ -1,0 +1,24 @@
+Araven Proxy
+Copyright 2026 Induva Labs PVT LTD
+
+This product is licensed under the Apache License, Version 2.0.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+This NOTICE is informational and does not modify the License.
+
+Araven, Araven Proxy, and Induva Labs are trademarks of Induva Labs PVT LTD.
+The Apache License does not grant permission to use those names or logos,
+except as required for reasonable and customary use in describing the origin
+of the Work and reproducing the content of this NOTICE file.
+
+Araven Proxy includes or depends on the following open-source components.
+Their licenses remain with those projects. See THIRD_PARTY_NOTICES.md.
+
+- mitmproxy — MIT License — HTTPS proxy engine
+- FastAPI — MIT License — browser UI server
+- Uvicorn — BSD 3-Clause License — ASGI server
+- qrcode — BSD License — phone setup QR codes
+- pytest — MIT License — tests
+- httpx — BSD 3-Clause License — test HTTP client

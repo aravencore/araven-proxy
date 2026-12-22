@@ -1,0 +1,6 @@
+mitmproxy
+fastapi
+uvicorn[standard]
+qrcode
+pytest
+httpx
