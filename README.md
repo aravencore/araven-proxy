@@ -1,139 +1,170 @@
 # Araven Proxy
 
-Open-source local HTTP(S) proxy. See what a phone or app sends, in any browser.
+**See what your phone or app sends — in any browser.**
 
-Araven Proxy runs on your computer. A device on the same Wi-Fi sends traffic through it. A browser on that network shows the live request list: method, URL, status, headers, and body.
+Araven Proxy is a local HTTP(S) inspector. Run it on your computer, point a device on the same Wi-Fi at it, and watch live requests.
 
-- Intended GitHub home: https://github.com/aravencore/araven-proxy
-- License: [Apache License 2.0](LICENSE)
-- Publisher: Induva Labs PVT LTD
-- Website: not published yet. Use this repository README until a site exists.
+[![PyPI](https://img.shields.io/pypi/v/araven-proxy.svg)](https://pypi.org/project/araven-proxy/)
+[![Python](https://img.shields.io/pypi/pyversions/araven-proxy.svg)](https://pypi.org/project/araven-proxy/)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![GitHub](https://img.shields.io/badge/GitHub-aravencore%2Faraven--proxy-181717.svg)](https://github.com/aravencore/araven-proxy)
 
-## Product description
+![Araven Proxy request inspector](images/requests.jpg)
 
-Araven Proxy is a local debugging tool for developers. It records HTTP and HTTPS requests that you choose to send through it, then shows them in a browser.
+Python 3.10+ required. Inspect only devices and apps you own or are authorized to test.
 
-It is useful when you need to see:
+## Install
 
-- which API an app called
-- request and response headers
-- status codes and timing
-- JSON and text bodies
-
-It is a traffic viewer. It is not a VPN, not a content-protection system, and not a scanner that probes other people's servers.
-
-## Community and Pro
-
-| Plan | Price | What you get |
-|---|---|---|
-| **Community** | Free | This repository. Proxy, browser UI, QR setup, search, filters, redaction, and the integration guides below. Apache-2.0. |
-| **Pro** | Paid add-on from Induva Labs PVT LTD | HAR export, saved sessions, saved filters, request replay, and a larger history. Unlocked with `license.jwt`. Not included in this repository. |
-
-Community is free to run.
-
-## What you can inspect
-
-| Visible | Not visible |
-|---|---|
-| Method, URL, host, path, status, duration | Traffic that never used the proxy |
-| Request and response headers | Secrets: `Authorization`, cookies, tokens, signatures (redacted) |
-| Text and JSON bodies, with a size limit | Full binary bodies |
-| TLS errors when the app rejects the lab certificate | App logs such as Android `logcat` |
-
-## How to use
-
-Community is free and open source.
-
-Preferred install: **pip**. Git clone is optional.
-
-Requirements: Python 3.10 or newer.
-
-On Ubuntu, install inside a virtual environment. System `pip install` is blocked.
-
-Local source folder, use this now:
+### Linux
 
 ```bash
+sudo apt install python3-venv python3-pip
 python3 -m venv .venv
-.venv/bin/pip install .
-cp .env.example .env
-# edit .env: ARAVEN_PROXY_USER and ARAVEN_PROXY_PASSWORD
+.venv/bin/pip install araven-proxy
+.venv/bin/araven-proxy config
 .venv/bin/araven-proxy start
 ```
 
-After PyPI publish:
+### macOS
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install araven-proxy
+.venv/bin/araven-proxy config
 .venv/bin/araven-proxy start
 ```
 
-Windows after publish:
+### Windows
 
 ```bat
 py -m venv .venv
 .venv\Scripts\pip install araven-proxy
+.venv\Scripts\araven-proxy config
 .venv\Scripts\araven-proxy start
 ```
 
-See [Install](docs/install.md) and [Configure](docs/configure.md).
+## Edit the `.env` file
 
-Then:
+`araven-proxy config` prints the file path. After pip install it is:
 
-1. Open the Login or UI URL printed in the terminal. Default UI port is **9090**.
-2. Sign in with the User and Password printed at start, or the values in `.env`. Default user is `proxy`.
-3. On the phone, scan the QR code or open the setup URL.
-4. Download and install the CA certificate.
-5. Set the phone Wi-Fi proxy to the printed host and port. Default proxy port is **8888**.
-6. Use the app. Requests appear in the browser.
-7. Press **Ctrl+C** to stop. Set the phone proxy back to **None**.
+| OS | Path | Open with |
+|---|---|---|
+| Linux | `~/.araven-proxy/.env` | `nano ~/.araven-proxy/.env` |
+| macOS | `~/.araven-proxy/.env` | `open -e ~/.araven-proxy/.env` |
+| Windows | `%USERPROFILE%\.araven-proxy\.env` | `notepad %USERPROFILE%\.araven-proxy\.env` |
 
-Optional:
+Set these values:
 
 ```bash
-araven-proxy status
-araven-proxy stop
-araven-proxy config
-araven-proxy start --proxy-port 8082 --ui-port 9092
+ARAVEN_PROXY_USER=proxy
+ARAVEN_PROXY_PASSWORD=choose-a-password
+ARAVEN_PROXY_PROXY_PORT=8888
+ARAVEN_PROXY_UI_PORT=9090
 ```
 
-Developers can update login and ports after pip install. Run `araven-proxy config`, edit the printed `.env` file, then restart. A `.env` in the current folder is also loaded. Environment variables override the file. CLI flags override both. See [Configure](docs/configure.md).
+Save the file, then start Araven Proxy again.
 
-## Integration guides
+![Start Araven Proxy](images/start.png)
 
-| Guide | Use it when |
+## Use
+
+1. Open the **Login** URL printed in the terminal.
+2. Sign in with `ARAVEN_PROXY_USER` and `ARAVEN_PROXY_PASSWORD`.
+3. Open **Setup**, or scan the QR code.
+4. Install the CA certificate.
+5. Set the device proxy to the printed host and port.
+6. Use the app. Requests appear in the UI.
+7. Stop with **Ctrl+C**. Set the device proxy back to **None**.
+
+| Sign in | Setup |
 |---|---|
-| [Install](docs/install.md) | pip, ZIP, or optional clone on macOS, Windows, Linux |
-| [Configure](docs/configure.md) | UI username and password |
-| [How to use](docs/how-to-use.md) | First run on a laptop and phone |
-| [Architecture](docs/architecture.md) | You want the design before integrating |
-| [Android](docs/android.md) | A physical Android device |
-| [Android emulator](docs/android-emulator.md) | Android Studio emulator |
-| [Android debug trust](docs/android-app-debug.md) | Your own debug app must trust the user CA |
-| [iOS](docs/ios.md) | iPhone or iPad on the same Wi-Fi |
-| [Desktop](docs/desktop.md) | Chrome or the system proxy |
-| [curl and scripts](docs/curl.md) | Command-line clients |
-| [Limits](docs/limits.md) | An app does not appear |
-| [Troubleshooting](docs/troubleshooting.md) | Empty list, TLS errors, ports |
-| [Security](docs/security.md) | Who may be inspected |
-| [License](docs/license.md) | What the open-source license allows |
-| [Validate](docs/validate.md) | Sample backend and Android app checks |
+| ![Login](images/login.jpg) | ![Setup](images/setup.jpg) |
 
-## Tests
+Phone and computer must use the same Wi-Fi. Turn mobile data off.
+
+## Android
+
+1. Start Araven Proxy.
+2. On the phone, scan the QR code or open the Setup URL.
+3. Download the CA certificate.
+4. Install it: **Settings → Security → Encryption & credentials → Install a certificate → CA certificate**.
+5. Open Wi-Fi settings for the current network.
+6. Set **Proxy = Manual**.
+7. Host = the printed LAN IP. Port = `8888`.
+8. Save, then open the app.
+
+| Install certificate | Manual proxy |
+|---|---|
+| ![Android certificate install](images/android-cert.jpg) | ![Android manual proxy](images/android-proxy.jpg) |
+
+Menus vary by phone brand. Play Store apps usually will not show HTTPS bodies.
+
+When finished: set Wi-Fi proxy to **None** and remove the user CA.
+
+## iOS
+
+1. Start Araven Proxy.
+2. Open the Setup URL in Safari.
+3. Download the CA certificate.
+4. Install the profile: **Settings → Profile Downloaded**, or **Settings → General → VPN & Device Management**.
+5. Enable full trust: **Settings → General → About → Certificate Trust Settings**.
+6. Set proxy: **Settings → Wi-Fi → i → Configure Proxy → Manual**.
+7. Server = the printed LAN IP. Port = `8888`.
+
+When finished: set HTTP Proxy to **Off**, remove the profile, and turn off certificate trust.
+
+## Linux web browser
+
+1. Start Araven Proxy and open the Setup page **Web** tab.
+2. Download the CA certificate.
+3. In Chrome, open `chrome://certificate-manager/`, import `araven-proxy-ca.cer`, and trust it for websites.
+4. Open **Settings → Network → Network Proxy → Manual**.
+5. Host = the printed LAN IP. Port = `8888` for HTTP and HTTPS.
+6. Restart Chrome and open a website.
+
+| Chrome certificate | Manual proxy |
+|---|---|
+| ![Chrome certificate import](images/chrome-cert.jpg) | ![Linux manual proxy](images/linux-proxy.jpg) |
+
+When finished: set Network Proxy to **Off**.
+
+## Uninstall
+
+### Linux
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -e ".[test]"
-.venv/bin/araven-proxy start --help
-.venv/bin/python -m pytest -q
+.venv/bin/pip uninstall -y araven-proxy
+rm -rf .venv ~/.araven-proxy
 ```
 
-## Open source
+### macOS
 
-Araven Proxy Community is licensed under the [Apache License, Version 2.0](LICENSE).
+```bash
+.venv/bin/pip uninstall -y araven-proxy
+rm -rf .venv ~/.araven-proxy
+```
 
-You may use, copy, modify, and distribute it, including in commercial products, if you keep the license, notices, and attribution. The license does not grant trademark rights in the names Araven, Araven Proxy, or Induva Labs. A fork may say it is based on Araven Proxy. It may not present itself as official Induva Labs software.
+### Windows
 
-Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The proxy engine is [mitmproxy](https://mitmproxy.org/) (MIT).
+```bat
+.venv\Scripts\pip uninstall -y araven-proxy
+rmdir /s /q .venv
+rmdir /s /q %USERPROFILE%\.araven-proxy
+```
 
-Inspect only devices and apps you own or are authorized to test.
+## Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| UI password rejected | Open the `.env` file and use `ARAVEN_PROXY_USER` and `ARAVEN_PROXY_PASSWORD` |
+| No requests in the UI | Same Wi-Fi, proxy set to the printed host and port, Araven Proxy still running |
+| Phone cannot open Setup | Use the LAN Setup URL, not `127.0.0.1` |
+| HTTPS or SSL error | Install the CA. On Android, use a debug app that trusts user certificates |
+| App works, UI stays empty | The app is not using the proxy. Confirm proxy is Manual |
+| Port already in use | Change `ARAVEN_PROXY_PROXY_PORT` and `ARAVEN_PROXY_UI_PORT` in `.env`, then restart |
+| Start says already supervised | Run `araven-proxy status`, then `araven-proxy stop`, then start again |
+| Phone on mobile data | Turn the Wi-Fi proxy off. Cellular does not use this proxy |
+
+## License
+
+[Apache-2.0](LICENSE). Copyright 2026 Induva Labs PVT LTD.

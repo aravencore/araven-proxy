@@ -4,7 +4,7 @@ Debug client for Araven Proxy validation. It talks to the local sample backend.
 
 ## Open and install
 
-1. Open this folder in Android Studio: `tools/araven-proxy/examples/sample-android`
+1. Open this folder in Android Studio: `examples/sample-android`
 2. Run the **debug** variant on a phone or emulator.
 3. On a physical phone, set the backend URL to `http://<laptop-lan-ip>:8095`. Include `http://`.
 4. Emulator default is `http://10.0.2.2:8095`.

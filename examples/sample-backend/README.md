@@ -7,7 +7,7 @@ DummyJSON has no logout. This backend stores the DummyJSON access token in memor
 ## Start
 
 ```bash
-cd tools/araven-proxy/examples/sample-backend
+cd examples/sample-backend
 ./start
 ```
 
@@ -20,7 +20,7 @@ On a phone, use `http://<laptop-lan-ip>:8095`. `./start` prints that URL.
 ## Stop
 
 ```bash
-cd tools/araven-proxy/examples/sample-backend
+cd examples/sample-backend
 ./stop
 ```
 
