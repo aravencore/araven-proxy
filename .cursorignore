@@ -1,0 +1,28 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Runtime state and CA material. .state/ holds the CA private key.
+.state/
+**/.state/
+araven-proxy-ca.cer
+*.pem
+*.p12
+*.pfx
+*.key
+mitmproxy-ca.pem
+mitmproxy-ca.p12
+mitmproxy-ca-cert.pem
+mitmproxy-ca-cert.cer
+mitmproxy-ca-cert.p12
+
+# Android signing material
+examples/sample-android/*.jks
+examples/sample-android/*.keystore
+examples/sample-android/keystore.properties
+examples/sample-android/google-services.json
+examples/sample-android/local.properties

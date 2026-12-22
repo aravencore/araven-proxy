@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "araven-proxy"
-version = "0.1.0"
+version = "1.0.0"
 description = "Local HTTP(S) proxy. Watch phone and app traffic in any browser."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -17,6 +17,11 @@ dependencies = [
   "uvicorn[standard]",
   "qrcode",
 ]
+
+[project.urls]
+Homepage = "https://github.com/aravencore/araven-proxy"
+Repository = "https://github.com/aravencore/araven-proxy"
+Issues = "https://github.com/aravencore/araven-proxy/issues"
 
 [project.optional-dependencies]
 test = ["pytest", "httpx"]

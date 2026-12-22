@@ -40,6 +40,8 @@ def test_login_then_ui() -> None:
     assert response.status_code == 200
     assert "Araven Proxy" in response.text
     assert "Sign out" in response.text
+    assert 'href="https://github.com/aravencore/araven-proxy"' in response.text
+    assert ">GitHub</a>" in response.text
 
 
 def test_setup_is_public_for_phone_setup() -> None:
@@ -86,6 +88,17 @@ def test_setup_and_qr_are_public() -> None:
     assert "Enable manual proxy" in setup
     assert "Ask an AI model for your device" in setup
     assert "Copy the prompt below and paste it into an AI model." in setup
+    assert setup.count("Integration and other questions") == 3
+    assert setup.count("https://github.com/aravencore/araven-proxy") == 3
+    assert setup.count("Open GitHub guides") == 3
+    assert "answers to common doubts" in setup
+    assert "Phone and computer must be on the same Wi-Fi" in setup
+    assert "Copy host" in setup
+    assert "Copy port" in setup
+    assert "macOS:" in setup
+    assert "Windows:" in setup
+    assert "Open viewer on the computer" in setup
+    assert setup.count("<details") >= 8
     assert setup.count("Copy prompt") == 3
     assert "ChatGPT" not in setup
     assert "10.0.2.2" not in setup
@@ -145,6 +158,7 @@ def test_inspector_has_no_settings_button() -> None:
     assert text.count(">JSON</button>") == 4
     assert text.count(">RAW</button>") == 4
     assert "Apache-2.0" in text
+    assert 'href="https://github.com/aravencore/araven-proxy"' in text
     assert 'id="hostFilter"' in text
     assert ">HTTPS</button>" in text
     assert ">HTTP</button>" in text
