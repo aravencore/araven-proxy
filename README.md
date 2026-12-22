@@ -9,7 +9,9 @@ Araven Proxy is a local HTTP(S) inspector. Run it on your computer, point a devi
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-aravencore%2Faraven--proxy-181717.svg)](https://github.com/aravencore/araven-proxy)
 
-![Araven Proxy request inspector](images/requests.jpg)
+<p align="center">
+  <img src="images/requests.png" alt="Araven Proxy request inspector" width="960">
+</p>
 
 Python 3.10+ required. Inspect only devices and apps you own or are authorized to test.
 
@@ -64,7 +66,9 @@ ARAVEN_PROXY_UI_PORT=9090
 
 Save the file, then start Araven Proxy again.
 
-![Start Araven Proxy](images/start.png)
+<p align="center">
+  <img src="images/start.png" alt="Araven Proxy start output" width="720">
+</p>
 
 ## Use
 
@@ -76,9 +80,13 @@ Save the file, then start Araven Proxy again.
 6. Use the app. Requests appear in the UI.
 7. Stop with **Ctrl+C**. Set the device proxy back to **None**.
 
-| Sign in | Setup |
-|---|---|
-| ![Login](images/login.jpg) | ![Setup](images/setup.jpg) |
+<p align="center">
+  <img src="images/login.png" alt="Araven Proxy login" width="960">
+</p>
+
+<p align="center">
+  <img src="images/setup.png" alt="Araven Proxy setup" width="720">
+</p>
 
 Phone and computer must use the same Wi-Fi. Turn mobile data off.
 
@@ -93,9 +101,9 @@ Phone and computer must use the same Wi-Fi. Turn mobile data off.
 7. Host = the printed LAN IP. Port = `8888`.
 8. Save, then open the app.
 
-| Install certificate | Manual proxy |
-|---|---|
-| ![Android certificate install](images/android-cert.jpg) | ![Android manual proxy](images/android-proxy.jpg) |
+<p align="center">
+  <img src="images/setup-android.png" alt="Araven Proxy Android setup" width="720">
+</p>
 
 Menus vary by phone brand. Play Store apps usually will not show HTTPS bodies.
 
@@ -111,6 +119,10 @@ When finished: set Wi-Fi proxy to **None** and remove the user CA.
 6. Set proxy: **Settings → Wi-Fi → i → Configure Proxy → Manual**.
 7. Server = the printed LAN IP. Port = `8888`.
 
+<p align="center">
+  <img src="images/setup-ios.png" alt="Araven Proxy iOS setup" width="720">
+</p>
+
 When finished: set HTTP Proxy to **Off**, remove the profile, and turn off certificate trust.
 
 ## Linux web browser
@@ -122,9 +134,9 @@ When finished: set HTTP Proxy to **Off**, remove the profile, and turn off certi
 5. Host = the printed LAN IP. Port = `8888` for HTTP and HTTPS.
 6. Restart Chrome and open a website.
 
-| Chrome certificate | Manual proxy |
-|---|---|
-| ![Chrome certificate import](images/chrome-cert.jpg) | ![Linux manual proxy](images/linux-proxy.jpg) |
+<p align="center">
+  <img src="images/setup.png" alt="Araven Proxy web setup" width="720">
+</p>
 
 When finished: set Network Proxy to **Off**.
 
