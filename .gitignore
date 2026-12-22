@@ -74,3 +74,6 @@ examples/sample-android/google-services.json
 # Logs and pid files
 *.log
 *.pid
+
+# Local publish notes. Do not commit or push.
+PUBLISH.md
