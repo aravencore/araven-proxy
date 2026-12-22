@@ -268,10 +268,50 @@ pre {
 }
 .flow-arrow { color: var(--cyan); font-weight: 700; }
 .flow-caption { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
-.setup-tabs { display: flex; gap: 8px; margin: 18px 0; }
+.setup-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--surface);
+  padding: 10px 0 12px;
+  margin: 8px 0 4px;
+}
+.setup-tabs { display: flex; gap: 8px; margin: 0 0 10px; }
 .setup-tab { min-width: 88px; }
+.setup-pin {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.setup-pin > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.setup-pin span { color: var(--muted); font-size: 11px; }
+.setup-pin code { flex: 1; }
 .setup-panel[hidden] { display: none; }
 .setup-footer { display: flex; gap: 8px; margin-top: 22px; }
+.docs-help a { word-break: break-word; }
+details.step-card > summary {
+  cursor: pointer;
+  list-style: none;
+}
+details.step-card > summary::-webkit-details-marker { display: none; }
+details.step-card > summary h2 { margin-bottom: 0; }
+details.step-card[open] > summary { margin-bottom: 8px; }
+details.step-card > summary::after {
+  content: "Show";
+  float: right;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+}
+details.step-card[open] > summary::after { content: "Hide"; }
 .login-form { display: grid; gap: 8px; margin-top: 18px; }
 .login-form label { color: var(--muted); font-size: 12px; }
 .login-form input[type="text"],
@@ -327,7 +367,7 @@ pre {
 .proxy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
 .proxy-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
 .device-list { padding-left: 20px; }
-.setup-cmd { font-size: 13px; }
+.setup-cmd { font-size: 13px; max-height: none; overflow: visible; }
 @media (max-width: 900px) {
   .proxy-grid { grid-template-columns: 1fr; }
 }
@@ -349,4 +389,5 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
   .detail-panel { min-height: 35vh; }
   .toolbar { flex-wrap: wrap; }
   .toolbar input { width: 100%; flex-basis: 100%; }
+  .setup-pin { grid-template-columns: 1fr; }
 }

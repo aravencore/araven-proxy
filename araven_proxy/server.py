@@ -40,6 +40,7 @@ ADVERTISE_HOST = env("ARAVEN_PROXY_ADVERTISE_HOST", "127.0.0.1")
 UI_PORT = int(env("ARAVEN_PROXY_UI_PORT", "9090"))
 PROXY_PORT = int(env("ARAVEN_PROXY_PROXY_PORT", "8888"))
 PRO_ENABLED = False
+GITHUB_REPO = "https://github.com/aravencore/araven-proxy"
 
 app = FastAPI(title="Araven Proxy", docs_url=None, redoc_url=None)
 app.mount("/assets", StaticFiles(directory=WEB_ROOT), name="assets")
@@ -356,23 +357,46 @@ async def setup() -> HTMLResponse:
         ["iPhone or iPad", "Wi-Fi HTTP proxy", "Araven Proxy", "Website or API"],
         "The device sends traffic to Araven Proxy. The trusted CA lets HTTPS appear in the inspector, then the proxy forwards the request to the real server.",
     )
+    github_help = f"""      <details class="step-card docs-help">
+        <summary>
+          <p class="step-label">Guides</p>
+          <h2>Integration and other questions</h2>
+        </summary>
+        <p>Open the Araven Proxy GitHub repository for install steps, device setup, and answers to common doubts.</p>
+        <p><a class="button secondary" href="{GITHUB_REPO}" target="_blank" rel="noopener noreferrer">Open GitHub guides</a></p>
+      </details>"""
     page = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Set up Araven Proxy</title>
-  <link rel="stylesheet" href="/assets/styles.css?v=20261221r">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261222b">
 </head>
 <body class="setup-page">
   <main class="setup-card">
     <p class="eyebrow">ARAVEN PROXY</p>
     <h1>Setup</h1>
+    <p class="warning">Phone and computer must be on the same Wi-Fi. Turn mobile data off.</p>
     {overview_diagram}
-    <div class="setup-tabs" role="tablist">
-      <button class="setup-tab active" type="button" data-tab="web">Web</button>
-      <button class="setup-tab" type="button" data-tab="android">Android</button>
-      <button class="setup-tab" type="button" data-tab="ios">iOS</button>
+    <div class="setup-toolbar">
+      <div class="setup-tabs" role="tablist">
+        <button class="setup-tab active" type="button" data-tab="web">Web</button>
+        <button class="setup-tab" type="button" data-tab="android">Android</button>
+        <button class="setup-tab" type="button" data-tab="ios">iOS</button>
+      </div>
+      <div class="setup-pin">
+        <div>
+          <span>Host</span>
+          <code id="pinHost">{host}</code>
+          <button type="button" data-copy="pinHost">Copy host</button>
+        </div>
+        <div>
+          <span>Port</span>
+          <code id="pinPort">{PROXY_PORT}</code>
+          <button type="button" data-copy="pinPort">Copy port</button>
+        </div>
+      </div>
     </div>
 
     <section id="tab-web" class="setup-panel">
@@ -404,7 +428,9 @@ async def setup() -> HTMLResponse:
           <button type="button" data-copy="webProxy">Copy</button>
         </div>
         <p>Ubuntu: Settings → Network → Network Proxy → Manual.</p>
-        <p>Chrome uses this system proxy after you restart the browser.</p>
+        <p>macOS: System Settings → Network → Wi-Fi → Details → Proxies. Turn on Web Proxy (HTTP) and Secure Web Proxy (HTTPS).</p>
+        <p>Windows: Settings → Network &amp; internet → Proxy → Manual proxy setup. Turn on Use a proxy server.</p>
+        <p>Restart the browser after the proxy is set.</p>
       </div>
       <div class="step-card">
         <p class="step-label">Step 4</p>
@@ -417,9 +443,11 @@ async def setup() -> HTMLResponse:
         <h2>Turn the proxy off and remove the certificate</h2>
         <p>Set Network Proxy to Off. Then remove the imported browser certificate.</p>
       </div>
-      <div class="step-card">
-        <p class="step-label">Need help?</p>
-        <h2>Ask an AI model for your device</h2>
+      <details class="step-card">
+        <summary>
+          <p class="step-label">Need help?</p>
+          <h2>Ask an AI model for your device</h2>
+        </summary>
         <p>Copy the prompt below and paste it into an AI model. Replace the last line with your device and browser, then follow the steps it gives you.</p>
         <pre class="setup-cmd" id="webPrompt">I am setting up Araven Proxy on my computer.
 LAN IP / proxy host: {host}
@@ -431,7 +459,8 @@ Give exact steps for my operating system and browser to:
 3. Disconnect by turning the proxy off and removing the certificate
 My device and browser are: [Mac / Windows / Ubuntu / other] + Chrome</pre>
         <button type="button" data-copy="webPrompt">Copy prompt</button>
-      </div>
+      </details>
+{github_help}
     </section>
 
     <section id="tab-android" class="setup-panel" hidden>
@@ -461,7 +490,20 @@ My device and browser are: [Mac / Windows / Ubuntu / other] + Chrome</pre>
       </div>
       <div class="step-card">
         <p class="step-label">Step 4</p>
-        <h2>Enable USB debugging and set the proxy with commands</h2>
+        <h2>Check setup</h2>
+        <p>Open the app or a website and confirm the request appears in the Araven Proxy UI.</p>
+        <p>If the list stays empty, the phone is not using the proxy.</p>
+      </div>
+      <div class="step-card">
+        <p class="step-label">Disconnect</p>
+        <h2>Turn the proxy off and remove the certificate</h2>
+        <p>Set Wi-Fi proxy to None. Then remove the user CA.</p>
+      </div>
+      <details class="step-card">
+        <summary>
+          <p class="step-label">Optional</p>
+          <h2>Enable USB debugging and set the proxy with commands</h2>
+        </summary>
         <p>On the phone: Settings → About phone → tap Build number 7 times → Developer options → USB debugging. Connect the phone by USB.</p>
         <pre class="setup-cmd" id="androidAdbOn">adb devices
 adb shell settings put global http_proxy {proxy}</pre>
@@ -469,26 +511,19 @@ adb shell settings put global http_proxy {proxy}</pre>
         <p>Turn the command proxy off with:</p>
         <pre class="setup-cmd" id="androidAdbOff">adb shell settings put global http_proxy :0</pre>
         <button type="button" data-copy="androidAdbOff">Copy disconnect command</button>
-      </div>
-      <div class="step-card">
-        <p class="step-label">Step 5</p>
-        <h2>Check setup</h2>
-        <p>Open the app or a website and confirm the request appears in the Araven Proxy UI.</p>
-        <p>If the list stays empty, the phone is not using the proxy.</p>
-      </div>
-      <div class="step-card">
-        <p class="step-label">Step 6</p>
-        <h2>How this proxy works</h2>
+      </details>
+      <details class="step-card">
+        <summary>
+          <p class="step-label">Optional</p>
+          <h2>How this proxy works</h2>
+        </summary>
         {android_diagram}
-      </div>
-      <div class="step-card">
-        <p class="step-label">Disconnect</p>
-        <h2>Turn the proxy off and remove the certificate</h2>
-        <p>Set Wi-Fi proxy to None. Then remove the user CA.</p>
-      </div>
-      <div class="step-card">
-        <p class="step-label">Need help?</p>
-        <h2>Ask an AI model for your device</h2>
+      </details>
+      <details class="step-card">
+        <summary>
+          <p class="step-label">Need help?</p>
+          <h2>Ask an AI model for your device</h2>
+        </summary>
         <p>Copy the prompt below and paste it into an AI model. Replace the last line with your phone and Android version, then follow the steps it gives you.</p>
         <pre class="setup-cmd" id="androidPrompt">I am setting up Araven Proxy on Android.
 LAN IP / proxy host: {host}
@@ -502,7 +537,8 @@ Give exact steps for my Android phone to:
 4. Disconnect by turning the proxy off and removing the certificate
 My device is: Android phone + Android version</pre>
         <button type="button" data-copy="androidPrompt">Copy prompt</button>
-      </div>
+      </details>
+{github_help}
     </section>
 
     <section id="tab-ios" class="setup-panel" hidden>
@@ -538,18 +574,22 @@ My device is: Android phone + Android version</pre>
         <p>Open a website in Safari and confirm the request appears in the Araven Proxy UI.</p>
       </div>
       <div class="step-card">
-        <p class="step-label">Step 5</p>
-        <h2>How this proxy works</h2>
-        {ios_diagram}
-      </div>
-      <div class="step-card">
         <p class="step-label">Disconnect</p>
         <h2>Turn the proxy off and remove the certificate</h2>
         <p>Set HTTP Proxy to Off. Then remove the profile and turn off certificate trust.</p>
       </div>
-      <div class="step-card">
-        <p class="step-label">Need help?</p>
-        <h2>Ask an AI model for your device</h2>
+      <details class="step-card">
+        <summary>
+          <p class="step-label">Optional</p>
+          <h2>How this proxy works</h2>
+        </summary>
+        {ios_diagram}
+      </details>
+      <details class="step-card">
+        <summary>
+          <p class="step-label">Need help?</p>
+          <h2>Ask an AI model for your device</h2>
+        </summary>
         <p>Copy the prompt below and paste it into an AI model. Replace the last line with your iPhone or iPad and iOS version, then follow the steps it gives you.</p>
         <pre class="setup-cmd" id="iosPrompt">I am setting up Araven Proxy on iOS.
 LAN IP / proxy server: {host}
@@ -563,11 +603,12 @@ Give exact steps for my iPhone or iPad to:
 4. Disconnect by turning the proxy off and removing the certificate
 My device is: [iPhone / iPad] + iOS version</pre>
         <button type="button" data-copy="iosPrompt">Copy prompt</button>
-      </div>
+      </details>
+{github_help}
     </section>
 
     <div class="setup-footer">
-      <a class="button secondary" href="/">Open viewer</a>
+      <a class="button secondary" href="/">Open viewer on the computer</a>
     </div>
     <p class="count">Apache-2.0 open source · Induva Labs PVT LTD</p>
     <p id="copyStatus" class="count" hidden>Copied to clipboard</p>
